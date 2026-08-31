@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <!-- Google Tag Manager server-side (mesmo container das demais landings do
+       CPPEM). É ELE que carrega a PixelX nesta conta.
+
+       ⚠️ NÃO adicionar aqui o loader direto da PixelX
+       (https://pxa.cppem.com.br/remote?url=...). Os dois juntos instanciam a
+       PixelX DUAS vezes e cada evento é contado em dobro, inclusive o Lead —
+       é a duplicação mais difícil de enxergar, porque um loader está no HTML e
+       o outro está dentro de uma tag do GTM. Ver TRACKING.md §3.2 do
+       presencial-em-casa. -->
+  <script>(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+  'https://sgtm.cppem.com.br/metrics/'+dl;f.parentNode.insertBefore(j,f);})
+  (window,document,'script','dataLayer');</script>
+  <!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Semana Zero CPPEM — uma semana de presencial gratuito | 31/08 a 04/09</title>
+<meta name="description" content="Cinco dias de aula presencial gratuita no CPPEM, em Caruaru. Dinâmicas valendo pontos durante a semana e premiação na sexta. Turmas PMPE e CBMPE. Inscrição gratuita.">
+
+<!-- TODO: confirmar o domínio final antes de publicar. Canonical e og:url
+     precisam apontar para o MESMO endereço, senão o preview do WhatsApp e o
+     índice do Google divergem. -->
+<link rel="canonical" href="https://semanazero.cppem.com.br/">
+
+<!-- Favicon: o Google só aceita QUADRADO e com lado múltiplo de 48px. -->
+<link rel="icon" href="public/favicon.ico" sizes="48x48">
+<link rel="icon" href="public/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="public/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="public/favicon-192.png">
+
+<!-- Open Graph: sem estas tags, WhatsApp e Instagram montam o preview por conta
+     própria — sem imagem e com o texto que encontrarem. É o formato em que a
+     maior parte deste tráfego chega.
+     TODO: gerar public/og-semanazero.jpg em 1200x630. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CPPEM Concursos Públicos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://semanazero.cppem.com.br/">
+<meta property="og:title" content="Semana Zero CPPEM — uma semana de presencial gratuito">
+<meta property="og:description" content="De 31 de agosto a 4 de setembro: cinco dias de aula presencial, dinâmicas valendo pontos e premiação na sexta. 100% gratuito.">
+<meta property="og:image" content="https://semanazero.cppem.com.br/public/og-semanazero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Semana Zero CPPEM — presencial gratuito para PMPE e CBMPE.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semana Zero CPPEM — uma semana de presencial gratuito">
+<meta name="twitter:description" content="De 31/08 a 04/09: cinco dias de aula presencial, dinâmicas valendo pontos e premiação na sexta.">
+<meta name="twitter:image" content="https://semanazero.cppem.com.br/public/og-semanazero.jpg">
+
+<!-- Dados estruturados de evento. `price: 0` + `availability` é o que faz o
+     Google mostrar "Grátis" no resultado.
+     TODO: preencher `streetAddress` e `postalCode` com o endereço da unidade
+     antes de publicar — o schema com endereço incompleto é ignorado. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Semana Zero CPPEM",
+  "description": "Uma semana gratuita de aulas presenciais no CPPEM, com dinâmicas valendo pontos e premiação no último dia.",
+  "startDate": "2026-08-31",
+  "endDate": "2026-09-04",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "organizer": {
+    "@type": "Organization",
+    "name": "CPPEM Concursos Públicos",
+    "url": "https://cppem.com.br/"
+  },
+  "location": {
+    "@type": "Place",
+    "name": "CPPEM Concursos Públicos — Preparatório",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Caruaru",
+      "addressRegion": "PE",
+      "addressCountry": "BR"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://semanazero.cppem.com.br/#inscricao",
+    "validFrom": "2026-08-31"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://sgtm.cppem.com.br/ns.html?id=GTM-PJ379FLQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Camada de brasas: sobe pela viewport inteira, em qualquer altura da página.
+     Fica vazia no HTML porque o script.js a preenche — e não a preenche se o
+     visitante pediu menos animação. -->
+<div class="brasas" id="brasas" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="#topo" aria-label="CPPEM — início">
+      <span class="brand__logo shine shine--slow">
+        <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239">
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Seções da página">
+      <a href="#como">Como funciona</a>
+      <a href="#agenda">A semana</a>
+      <a href="#local">Onde é</a>
+      <a href="#inscricao">Inscrição</a>
+    </nav>
+
+    <a class="btn btn--gold btn--sm header__cta" href="#inscricao"><span>Garantir minha vaga</span></a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="topo">
+  <div class="hero__bg" id="heroBg" aria-hidden="true"><i></i></div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__scan" aria-hidden="true"></div>
+  <div class="hero__dawn" aria-hidden="true"></div>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+
+    <!-- COLUNA ESQUERDA — texto e brasão -->
+    <div class="hero__copy">
+      <span class="tag anim d1">
+        <i class="dot" aria-hidden="true"></i>
+        31 de agosto a 4 de setembro · Caruaru
+      </span>
+
+      <h1 class="hero__title anim d2">
+        Semana <span class="gold">Zero</span>
+      </h1>
+
+      <p class="hero__sub anim d3">
+        Uma semana inteira de <strong>aula presencial gratuita</strong> no CPPEM.
+        Sem compromisso e sem pegadinha: você senta na nossa sala, assiste com a
+        turma de verdade e sente na prática como funciona o nosso presencial.
+      </p>
+
+      <!-- ─── OS DOIS BRASÕES FUNDIDOS ───────────────────────────
+           Mesma peça do combo unificados. Aqui ela diz outra coisa: as duas
+           turmas presenciais que estão abertas nesta semana.
+
+           Se algum .webp deixar de carregar, o script.js troca aquela metade
+           pela sigla, no mesmo lugar e com o mesmo peso — a página nunca mostra
+           imagem quebrada. -->
+      <div class="hero__row anim d4">
+        <div class="fusoes">
+          <div class="fusao-wrap">
+            <div class="fusao" style="--halo: rgba(196,112,63,.32)">
+              <span class="fusao__aro" aria-hidden="true"></span>
+              <span class="fusao__core">
+                <span class="fusao__lado fusao__lado--a">
+                  <img src="public/brasao-pmpe.webp" alt="Brasão da Polícia Militar de Pernambuco" width="357" height="419">
+                  <span class="fusao__sigla">PMPE</span>
+                </span>
+                <span class="fusao__lado fusao__lado--b">
+                  <img src="public/brasao-cbmpe.webp" alt="Brasão do Corpo de Bombeiros Militar de Pernambuco" width="600" height="600">
+                  <span class="fusao__sigla">CBMPE</span>
+                </span>
+              </span>
+              <span class="fusao__costura" aria-hidden="true"></span>
+              <span class="fusao__faisca" aria-hidden="true"></span>
+            </div>
+            <div class="fusao__placa">
+              <b>PMPE + CBMPE</b>
+              <span>as turmas presenciais</span>
+            </div>
+          </div>
+        </div>
+
+        <span class="free">
+          <b>100% GRATUITO</b>
+          <span>os cinco dias</span>
+        </span>
+      </div>
+
+      <div class="ficha anim d5">
+        <div class="ficha__item"><b>5</b><span>Dias de aula presencial</span></div>
+        <div class="ficha__item"><b>R$ 0</b><span>Do primeiro ao último dia</span></div>
+        <div class="ficha__item"><b>Sexta</b><span>Premiação no último dia</span></div>
+        <div class="ficha__item"><b>Grátis</b><span>Sem matrícula e sem taxa</span></div>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA — o formulário principal -->
+    <div class="hero__form anim d3">
+      <div class="form-wrap brk" id="heroFormWrap">
+        <div class="form-wrap__head">
+          <span class="eyebrow">Inscrição gratuita</span>
+          <h3>Garanta sua vaga</h3>
+          <p>Semana Zero · 31/08 a 04/09 · Caruaru</p>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════════════════════════════╗
+             ║  FORMULÁRIO PRINCIPAL — o que carrega o identificador do painel  ║
+             ╚══════════════════════════════════════════════════════════════════╝
+
+             NOMENCLATURA CANÔNICA DA PIXELX — NÃO TRADUZIR, NÃO RENOMEAR.
+
+             Modelo A: quem dispara o Lead é a REGRA DE CONVERSÃO DO PAINEL,
+             vinculada ao `id` deste <form>. O script.js NÃO chama send_event —
+             um send_event é NÃO-ROTEADO e cai no destino padrão da conta, que é
+             "todos" ou "nenhum", nunca o destino certo por acaso.
+
+             O contrato, valor por valor (TRACKING.md §6.0):
+               <form>   id = identificador do painel · name = lead_form
+               nome     id = lead_name   · name = name
+               e-mail   id = lead_email  · name = email
+               telefone id = lead_phone  · name = phone · class = pxa_mask_phone
+               botão    id = lead_submit · type = submit
+               erros    data-error-for = name | email | phone
+
+             Trocar qualquer um destes NÃO dá erro no console: o GTM continua
+             recebendo o Lead e o Meta para de receber.
+
+             ⚠️ O identificador do painel é um `id`, e `id` é ÚNICO na página.
+             Por isso ele está AQUI, no formulário do hero — a primeira dobra é
+             onde vem a maior parte dos envios. O formulário do fim da página
+             (#inscricao) grava na planilha e redireciona igual, mas só passa a
+             disparar conversão quando o painel ganhar uma segunda regra
+             apontando para #form-inscricao-final. Ver README.md §2. -->
+        <form class="form" name="lead_form" id="IPEyzyfmJhKQEYIXAlZH" novalidate>
+
+          <div class="field">
+            <label for="lead_name">Nome completo</label>
+            <input type="text" id="lead_name" name="name" placeholder="Seu nome completo"
+                   autocomplete="name" required>
+            <span class="err" data-error-for="name"></span>
+          </div>
+
+          <div class="field">
+            <label for="lead_email">E-mail</label>
+            <input type="email" id="lead_email" name="email" placeholder="seuemail@gmail.com"
+                   autocomplete="email" required>
+            <span class="err" data-error-for="email"></span>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="lead_phone">WhatsApp (com DDD)</label>
+              <!-- type="text" e não "tel": a máscara da PixelX escreve o "+55" e
+                   os parênteses como texto, e alguns teclados de type="tel"
+                   brigam com isso. inputmode="tel" mantém o teclado numérico. -->
+              <input class="pxa_mask_phone" type="text" id="lead_phone" name="phone"
+                     inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
+              <span class="err" data-error-for="phone"></span>
+            </div>
+
+            <div class="field">
+              <label for="lead_cpf">CPF</label>
+              <!-- name="registro", e NÃO "cpf", DE PROPÓSITO.
+                   A PixelX classifica campos por palavra-chave CONTIDA no
+                   `name`, e a lista `doc` inclui cpf/cnpj/doc/document. Com
+                   name="cpf" o documento entraria na captura passiva do pixel —
+                   e a política da Pixel X App proíbe expressamente enviar
+                   documento. "registro" não casa com keyword nenhuma, então o
+                   CPF fica onde deve: só na nossa planilha.
+                   O `id` continua legível porque a PixelX só recorre ao id
+                   quando o `name` está ausente. -->
+              <input type="text" id="lead_cpf" name="registro" inputmode="numeric"
+                     placeholder="000.000.000-00" maxlength="14" required>
+              <span class="err" data-error-for="registro"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lead_concurso">Concurso que você espera ser aprovado</label>
+            <select id="lead_concurso" name="concurso" required>
+              <option value="" disabled selected>Selecione o seu objetivo</option>
+              <option value="PMPE">PMPE — Polícia Militar de Pernambuco</option>
+              <option value="CBMPE">CBMPE — Corpo de Bombeiros Militar de PE</option>
+              <option value="PMPE + CBMPE">Os dois — PMPE e CBMPE</option>
+              <option value="PCPE">PCPE — Polícia Civil de Pernambuco</option>
+              <option value="PPPE">PPPE — Polícia Penal de Pernambuco</option>
+              <option value="Outro">Outro concurso</option>
+              <option value="Ainda decidindo">Ainda estou decidindo</option>
+            </select>
+            <span class="err" data-error-for="concurso"></span>
+          </div>
+
+          <button class="btn btn--gold btn--lg btn--block" type="submit" id="lead_submit">
+            <span class="btn__label">QUERO MINHA VAGA GRATUITA</span>
+            <span class="spinner" hidden aria-hidden="true"></span>
+          </button>
+
+          <p class="form__foot">
+            Vagas limitadas pelo tamanho da sala. Seus dados são usados apenas
+            para organizar a sua vaga e para o contato da nossa equipe.
+          </p>
+        </form>
+
+        <!-- Substitui o formulário na tela quando o envio dá certo. O <form>
+             continua no DOM (apenas display:none pelo .is-ok) — removê-lo
+             quebraria o vínculo da regra de conversão da PixelX. -->
+        <div class="form-ok" role="status" aria-live="polite">
+          <div class="form-ok__selo" aria-hidden="true">✓</div>
+          <h3>Vaga garantida!</h3>
+          <p>
+            Estamos te levando para o WhatsApp da equipe para confirmar a sua
+            presença. Se a janela não abrir sozinha,
+            <a href="https://wa.me/5581973105354?text=Acabei%20de%20me%20inscrever%20na%20Semana%20Zero!"
+               target="_blank" rel="noopener"><strong>toque aqui</strong></a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroller" aria-hidden="true"><i></i></div>
+</section>
+
+<!-- ================= FAIXA CORRIDA ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="strip__track">
+    <span>Semana Zero</span><span>31/08 a 04/09</span><span>100% gratuito</span><span>Dinâmicas valendo pontos</span><span>Premiação na sexta</span><span>PMPE · CBMPE</span>
+    <span>Semana Zero</span><span>31/08 a 04/09</span><span>100% gratuito</span><span>Dinâmicas valendo pontos</span><span>Premiação na sexta</span><span>PMPE · CBMPE</span>
+  </div>
+</div>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="section" id="como" aria-labelledby="como-title">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">O que é a Semana Zero</span>
+      <h2 class="section__title" id="como-title">Uma semana para <span class="gold">experimentar</span></h2>
+      <p class="section__lead">
+        Não é aula demonstrativa, não é palestra de vendas. É a
+        <strong>semana normal do presencial</strong> do CPPEM, com a turma que já
+        estuda aqui — só que aberta, de graça, para quem quiser sentar e ver como é.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">01</div>
+        <h3>Aula presencial de verdade</h3>
+        <p>
+          Você entra na sala, pega o material e acompanha o conteúdo do dia com
+          professor e monitor à disposição. <strong>O mesmo formato</strong> que os
+          alunos matriculados têm o ano inteiro.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">02</div>
+        <h3>Dinâmicas valendo pontos</h3>
+        <p>
+          Ao longo da semana rolam <strong>desafios em equipe</strong> — e são eles
+          que valem pontos.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">03</div>
+        <h3>Premiação no último dia</h3>
+        <p>
+          Na sexta a semana fecha com a premiação dos destaques — e
+          <strong>ninguém precisa pagar nada</strong> para participar.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA ================= -->
+<section class="section section--alt" id="agenda" aria-labelledby="agenda-title">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">A programação</span>
+      <h2 class="section__title" id="agenda-title">Os <span class="gold">cinco dias</span></h2>
+      <p class="section__lead">
+        Segunda a sexta, na unidade de Caruaru. Dá para vir todos os dias ou só
+        nos que couberem na sua rotina.
+      </p>
+    </div>
+
+    <!-- data-dia é a data ISO de cada card. O script.js compara com a data de
+         hoje e marca o dia corrente, sem exigir um deploy por dia. -->
+    <div class="agenda" id="agendaGrid">
+      <article class="dia" data-dia="2026-08-31">
+        <span class="dia__sem">Segunda</span>
+        <span class="dia__data">31<small>Agosto</small></span>
+        <h3>Abertura</h3>
+        <p>Primeira aula e apresentação do presencial.</p>
+      </article>
+
+      <article class="dia" data-dia="2026-09-01">
+        <span class="dia__sem">Terça</span>
+        <span class="dia__data">01<small>Setembro</small></span>
+        <h3>Aula do dia</h3>
+        <p>Conteúdo com professor e monitor na sala.</p>
+      </article>
+
+      <article class="dia" data-dia="2026-09-02">
+        <span class="dia__sem">Quarta</span>
+        <span class="dia__data">02<small>Setembro</small></span>
+        <h3>Aula do dia</h3>
+        <p>Conteúdo com professor e monitor na sala.</p>
+      </article>
+
+      <article class="dia" data-dia="2026-09-03">
+        <span class="dia__sem">Quinta</span>
+        <span class="dia__data">03<small>Setembro</small></span>
+        <h3>Reta final</h3>
+        <p>Último dia de aula antes do fechamento.</p>
+      </article>
+
+      <article class="dia dia--premio" data-dia="2026-09-04">
+        <span class="dia__sem">Sexta</span>
+        <span class="dia__data">04<small>Setembro</small></span>
+        <h3>Premiação</h3>
+        <p>Fechamento da semana e entrega dos prêmios.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<section class="section section--alt" id="local" aria-labelledby="local-title">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Onde acontece</span>
+      <h2 class="section__title" id="local-title">Na <span class="gold">nossa sala</span>, em Caruaru</h2>
+      <p class="section__lead">
+        A Semana Zero é presencial, na unidade do CPPEM. Se você nunca veio, o mapa
+        abaixo abre a rota direto no seu celular.
+      </p>
+    </div>
+
+    <div class="local">
+      <div class="local__info">
+        <h3>CPPEM Concursos Públicos</h3>
+
+        <!-- TODO: substituir pela linha completa de endereço (rua, número,
+             bairro e CEP) da unidade. O mapa e o botão de rota já apontam para
+             o local certo pelo nome cadastrado no Google; só esta linha é que
+             ainda está genérica. -->
+        <div class="local__linha">
+          <i aria-hidden="true">◆</i>
+          <div>
+            <b>Endereço</b>
+            <span>Unidade CPPEM — Caruaru, Pernambuco</span>
+          </div>
+        </div>
+
+        <div class="local__linha">
+          <i aria-hidden="true">◆</i>
+          <div>
+            <b>Quando</b>
+            <span>Segunda 31/08 a sexta 04/09</span>
+          </div>
+        </div>
+
+        <div class="local__linha">
+          <i aria-hidden="true">◆</i>
+          <div>
+            <b>Investimento</b>
+            <span>Gratuito, os cinco dias</span>
+          </div>
+        </div>
+
+        <div class="local__linha">
+          <i aria-hidden="true">◆</i>
+          <div>
+            <b>Dúvidas</b>
+            <span><a href="https://wa.me/5581973105354?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Semana%20Zero." target="_blank" rel="noopener">Chamar no WhatsApp</a></span>
+          </div>
+        </div>
+
+        <a class="btn btn--ghost btn--block"
+           href="https://www.google.com/maps/place/CPPEM+CONCURSOS+P%C3%9ABLICOS+-+PREPARAT%C3%93RIO/data=!4m2!3m1!1s0x0:0x30585e43ea5d4e46"
+           target="_blank" rel="noopener"><span>Traçar rota no Google Maps</span></a>
+      </div>
+
+      <!-- O embed usa o nome do lugar como consulta (output=embed), que não
+           precisa de chave de API. loading="lazy" mantém o iframe fora do
+           carregamento inicial — ele fica bem abaixo da primeira dobra. -->
+      <div class="local__mapa">
+        <iframe
+          title="Mapa da unidade do CPPEM Concursos Públicos"
+          src="https://www.google.com/maps?q=CPPEM+CONCURSOS+P%C3%9ABLICOS+-+PREPARAT%C3%93RIO&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSCRIÇÃO ================= -->
+<section class="section" id="inscricao" aria-labelledby="inscricao-title">
+  <div class="container">
+    <div class="inscricao">
+      <div class="inscricao__copy">
+        <span class="eyebrow">Inscrição</span>
+        <h2 id="inscricao-title">Garanta a sua <span class="gold">vaga</span></h2>
+        <p>
+          A inscrição é gratuita e serve para uma coisa só: saber quantas cadeiras
+          preparar. <strong>Preencha, confirme no WhatsApp e apareça</strong> — não
+          tem taxa, não tem matrícula e não tem compromisso nenhum depois da semana.
+        </p>
+
+        <ul class="checks">
+          <li>Menos de 1 minuto para preencher</li>
+          <li>Confirmação na hora pelo WhatsApp</li>
+          <li>Vagas por ordem de inscrição</li>
+          <li>Vale para os cinco dias</li>
+        </ul>
+      </div>
+
+      <div class="form-wrap brk" id="finalFormWrap">
+        <div class="form-wrap__head">
+          <span class="eyebrow">Falta pouco</span>
+          <h3>Ficha de inscrição</h3>
+          <p>Semana Zero · 31/08 a 04/09 · Caruaru</p>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════════════════════════════╗
+             ║  FORMULÁRIO SECUNDÁRIO — sem o identificador do painel           ║
+             ╚══════════════════════════════════════════════════════════════════╝
+
+             Este é o segundo ponto de captura da página. Ele valida, grava na
+             planilha e redireciona exatamente como o do hero.
+
+             O QUE ELE **NÃO** FAZ: disparar a conversão da PixelX.
+
+             O identificador do painel (IPEyzyfmJhKQEYIXAlZH) é um `id`, e `id`
+             é único na página — ele vive no formulário do hero, que é onde vem
+             a maior parte dos envios. Duplicá-lo aqui quebraria o vínculo dos
+             DOIS: `document.getElementById()` devolve só o primeiro match, e a
+             varredura da PixelX passaria a encontrar um alvo ambíguo.
+
+             PARA ROTEAR TAMBÉM ESTE FORMULÁRIO: criar no painel uma segunda
+             regra de conversão apontando para `#form-inscricao-final` (o id
+             abaixo). Nada no código precisa mudar — o script.js já trata os dois
+             formulários pelo mesmo caminho. Ver README.md §2.
+
+             Os `name` seguem canônicos de propósito: é o que faz a máscara de
+             telefone da PixelX funcionar aqui também (mask() lê apenas
+             `el.name`, sem reserva pelo id). O `name` do <form>, esse sim, é
+             diferente — para nenhuma regra existente casar por engano. -->
+        <form class="form" name="lead_form_final" id="form-inscricao-final" novalidate>
+
+          <div class="field">
+            <label for="lead2_name">Nome completo</label>
+            <input type="text" id="lead2_name" name="name" placeholder="Seu nome completo"
+                   autocomplete="name" required>
+            <span class="err" data-error-for="name"></span>
+          </div>
+
+          <div class="field">
+            <label for="lead2_email">E-mail</label>
+            <input type="email" id="lead2_email" name="email" placeholder="seuemail@gmail.com"
+                   autocomplete="email" required>
+            <span class="err" data-error-for="email"></span>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="lead2_phone">WhatsApp (com DDD)</label>
+              <input class="pxa_mask_phone" type="text" id="lead2_phone" name="phone"
+                     inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
+              <span class="err" data-error-for="phone"></span>
+            </div>
+
+            <div class="field">
+              <label for="lead2_cpf">CPF</label>
+              <!-- name="registro" pelo mesmo motivo do formulário do hero: manter
+                   o documento fora da captura passiva da PixelX. -->
+              <input type="text" id="lead2_cpf" name="registro" inputmode="numeric"
+                     placeholder="000.000.000-00" maxlength="14" required>
+              <span class="err" data-error-for="registro"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lead2_concurso">Concurso que você espera ser aprovado</label>
+            <select id="lead2_concurso" name="concurso" required>
+              <option value="" disabled selected>Selecione o seu objetivo</option>
+              <option value="PMPE">PMPE — Polícia Militar de Pernambuco</option>
+              <option value="CBMPE">CBMPE — Corpo de Bombeiros Militar de PE</option>
+              <option value="PMPE + CBMPE">Os dois — PMPE e CBMPE</option>
+              <option value="PCPE">PCPE — Polícia Civil de Pernambuco</option>
+              <option value="PPPE">PPPE — Polícia Penal de Pernambuco</option>
+              <option value="Outro">Outro concurso</option>
+              <option value="Ainda decidindo">Ainda estou decidindo</option>
+            </select>
+            <span class="err" data-error-for="concurso"></span>
+          </div>
+
+          <button class="btn btn--gold btn--lg btn--block" type="submit" id="lead2_submit">
+            <span class="btn__label">QUERO MINHA VAGA GRATUITA</span>
+            <span class="spinner" hidden aria-hidden="true"></span>
+          </button>
+
+          <p class="form__foot">
+            Seus dados são usados apenas para organizar a sua vaga na Semana Zero
+            e para o contato da nossa equipe.
+          </p>
+        </form>
+
+        <div class="form-ok" role="status" aria-live="polite">
+          <div class="form-ok__selo" aria-hidden="true">✓</div>
+          <h3>Vaga garantida!</h3>
+          <p>
+            Estamos te levando para o WhatsApp da equipe para confirmar a sua
+            presença. Se a janela não abrir sozinha,
+            <a href="https://wa.me/5581973105354?text=Acabei%20de%20me%20inscrever%20na%20Semana%20Zero!"
+               target="_blank" rel="noopener"><strong>toque aqui</strong></a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="final">
+  <div class="container final__inner">
+    <span class="eyebrow">Começa segunda</span>
+    <h2>Cinco dias para descobrir se é aqui que você passa</h2>
+    <p>
+      Não custa nada, não te prende a nada e é a forma mais honesta de conhecer o
+      presencial do CPPEM: vivendo uma semana dele.
+    </p>
+    <a class="btn btn--gold btn--lg shine" href="#inscricao"><span>Fazer minha inscrição gratuita</span></a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <div class="footer__logos">
+        <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239" loading="lazy">
+      </div>
+      <p>Onde o concurseiro vira policial. A Semana Zero é a nossa semana aberta: cinco dias de presencial gratuito na unidade de Caruaru.</p>
+      <div class="footer__social">
+        <a href="https://wa.me/558173105354" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/cppemconcursos/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9s.7.8.9 1.4c.1.4.3 1 .4 2.2 0 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4s-.8.7-1.4.9c-.4.1-1 .3-2.2.4-1.3 0-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.1-.4-.3-1-.4-2.2 0-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4s.8-.7 1.4-.9c.4-.1 1-.3 2.2-.4 1.3 0 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4.1.6c-.8.3-1.4.7-2 1.4-.7.6-1.1 1.2-1.4 2C.3 4.7.1 5.6.1 6.9 0 8.2 0 8.6 0 12s0 3.8.1 5.1c0 1.3.2 2.2.5 2.9.3.8.7 1.4 1.4 2 .6.7 1.2 1.1 2 1.4.7.3 1.6.5 2.9.5 1.3.1 1.7.1 5.1.1s3.8 0 5.1-.1c1.3 0 2.2-.2 2.9-.5.8-.3 1.4-.7 2-1.4.7-.6 1.1-1.2 1.4-2 .3-.7.5-1.6.5-2.9.1-1.3.1-1.7.1-5.1s0-3.8-.1-5.1c0-1.3-.2-2.2-.5-2.9-.3-.8-.7-1.4-1.4-2-.6-.7-1.2-1.1-2-1.4-.7-.3-1.6-.5-2.9-.5C15.8 0 15.4 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@cppemconcursos" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.3v13.2a2.4 2.4 0 1 1-2.4-2.4c.2 0 .5 0 .7.1v-3.3a5.7 5.7 0 1 0 5 5.7V9.7a7.6 7.6 0 0 0 4.4 1.4V7.8a4.3 4.3 0 0 1-3.4-2z"/></svg>
+        </a>
+        <a href="https://www.threads.net/@cppemconcursos" target="_blank" rel="noopener" aria-label="Threads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2c-4.9 0-8 3.2-8.2 8.3v3.4c.2 5.1 3.3 8.3 8.2 8.3h.1c2.6 0 4.5-.7 6-2.2 1.9-2 1.9-4.5 1.3-6-.5-1.3-1.5-2.3-2.9-2.9-.1-2.3-1.5-3.7-3.9-3.7-1.5 0-2.9.7-3.6 1.9l1.6 1.1c.4-.7 1.1-1 2-1 1 0 1.7.5 1.9 1.5a9 9 0 0 0-1.8-.1c-2.4.1-4 1.5-3.9 3.5 0 1 .5 1.9 1.4 2.4.7.5 1.6.7 2.6.6 1.3-.1 2.3-.6 3-1.5.5-.7.8-1.5.9-2.6.5.3.9.8 1.1 1.3.3.9.4 2.4-.9 3.7-1.1 1.1-2.5 1.6-4.6 1.6h-.1c-3.8 0-6-2.4-6.2-6.5v-3.2C6.2 6.5 8.4 4 12.1 4h.1c3.8 0 6 2.4 6.2 6.5v.1l2-.1v-.1C20.1 5.2 17 2 12.2 2zm.3 12.2c-.1.9-.6 1.7-1.7 1.8-.7 0-1.4-.3-1.5-1-.1-.6.4-1.2 1.7-1.3h.5c.3 0 .7 0 1 .1v.4z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@cppemconcursos" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.4.5A3 3 0 0 0 .5 6.5C0 8.4 0 12 0 12s0 3.6.5 5.5a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.5.5-5.5s0-3.6-.5-5.5zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/people/Cppem-Cursos-preparat%C3%B3rios/61550943416378/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-1.9.9-1.9 1.8V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer__col" aria-label="Cursos">
+      <h4>Cursos</h4>
+      <a href="https://cppem.com.br/turmas" target="_blank" rel="noopener">Turmas</a>
+      <a href="https://unicive.cppem.com.br" target="_blank" rel="noopener">Faculdade EAD</a>
+      <a href="https://cppem.com.br/combate" target="_blank" rel="noopener">Plano de Combate</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Conteúdo">
+      <h4>Conteúdo</h4>
+      <a href="https://cppem.com.br/noticias" target="_blank" rel="noopener">Notícias</a>
+      <a href="https://loja.cppem.com.br" target="_blank" rel="noopener">Loja</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Institucional">
+      <h4>Institucional</h4>
+      <a href="https://cppem.com.br/quem-somos" target="_blank" rel="noopener">Quem Somos</a>
+      <a href="https://cppem.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+      <a href="https://cppem.notion.site/vagas" target="_blank" rel="noopener">Trabalhe Conosco</a>
+    </nav>
+  </div>
+
+  <div class="footer__bar">
+    <span>&copy; <span id="year"></span> <strong>CPPEM Concursos Públicos LTDA.</strong> — Onde o concurseiro vira policial.</span>
+    <span class="footer__cnpj">CNPJ 57.347.872/0001-48</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
