@@ -7,6 +7,11 @@ dia.
 Site estático: `index.html` + `styles.css` + `script.js` + `public/`. Sem build,
 sem dependências. É só servir a pasta.
 
+O backend de captura é o backend **compartilhado** do CPPEM. O
+`google-apps-script.js` aqui é uma cópia de referência do que já está implantado
+— **esta landing não exige nenhuma mudança nele** (§3). `validar-tracking.js` e
+`teste-apps-script.js` são ferramentas de pre-deploy, não fazem parte do site.
+
 ```bash
 # desenvolvimento local
 npx serve .        # ou qualquer servidor estático
@@ -142,8 +147,8 @@ código precisa mudar — o `script.js` já trata os dois pelo mesmo caminho.
 
 Enquanto essa regra não existir, os leads do formulário de baixo **chegam
 normalmente na planilha e no WhatsApp**; só não contam como conversão no Meta.
-A coluna `ponto` do payload (`hero` / `final`) já vai junto para dar visibilidade
-da proporção assim que a planilha ganhar a coluna (ver §3).
+O payload carrega `ponto` (`hero` / `final`) para dar visibilidade da proporção,
+mas a aba `CPPEM` não tem coluna para ele e o backend o descarta (ver §3).
 
 > Alternativa, se preferirem não criar a segunda regra: trocar o formulário do
 > fim por um botão que rola até o do hero. Aí existe um emissor só e o número
@@ -186,48 +191,118 @@ alguma falhar (serve para pre-deploy). **Estado atual: 26/26, nenhuma falha.**
 
 ## 3. Planilha
 
-`script.js` grava via Apps Script do CPPEM, em fire-and-forget (`no-cors`: não dá
-para ler a resposta, então esperar não garantiria nada).
+Os leads vão para a **aba `CPPEM`** desta planilha:
 
-`aba=CPPEM` é deliberado. O Apps Script só aceita as origens cadastradas em
-`ORIGENS` (ver `../pmpe/google-apps-script.js`); o que não está lá cai na aba
-`IGNORADOS`. As landings do CPPEM compartilham a aba `CPPEM` de propósito — o que
-separa uma da outra na planilha é a coluna **Pagina URL**.
+<https://docs.google.com/spreadsheets/d/10ez1boJZeLdfO9gibPEoDZ2w0cpC7nVSophHM9-Jn7s/edit?gid=1290928813>
 
-### ⚠️ Pendência: CPF, concurso e ponto ainda não são gravados
+É a mesma aba das outras cinco landings do CPPEM, de propósito. O que separa uma
+da outra é a coluna **Pagina URL** — a da Semana Zero é
+`semanazero.cppem.com.br`.
 
-O `script.js` **envia** `cpf`, `concurso` e `ponto` no payload, mas o Apps Script
-atual só escreve estas colunas:
+### Nenhuma mudança de backend é necessária
 
-```
-data · origem · nome · email · telefone · url · utm_source · utm_campaign
-```
+O `google-apps-script.js` deste projeto é **byte a byte igual** ao que já está
+implantado (e ao do `pmpe`). Isso é verificado pelo `teste-apps-script.js`, e é
+proposital: um arquivo divergente aqui seria um convite para alguém colar no
+Sheets e mudar o roteamento das outras cinco landings sem querer.
 
-Para gravar os campos novos, adicionar em `CAMPOS` (google-apps-script.js) e
-criar as colunas correspondentes na aba:
+O site manda `?aba=CPPEM`, que é uma origem já cadastrada em `ORIGENS`. Não
+precisa criar origem, nem aba, nem reimplantar nada.
+
+> ⚠️ **Não trocar por `aba=SEMANAZERO`.** Essa chave não existe em `ORIGENS`, e o
+> que não está lá cai na aba `IGNORADOS` — todo lead da landing sumiria de vista.
+> Há um teste travando isso.
+
+### 🔴 O formato do corpo do POST é contrato
+
+O `doPost` lê o lead de `JSON.parse(e.postData.contents)`. Então o site precisa
+mandar:
 
 ```js
-{ chave: "cpf",      titulo: "CPF",      largura: 150, titulos: ["cpf"],      formato: "@" },
-{ chave: "concurso", titulo: "Concurso", largura: 200, titulos: ["concurso"], formato: "@" },
-{ chave: "ponto",    titulo: "Ponto",    largura: 90,  titulos: ["ponto"],    formato: "@" },
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify(payload)
 ```
 
-E incluí-los no retorno de `montarLead()`:
+Mandar `application/x-www-form-urlencoded` com `URLSearchParams` — como faz o
+`presencial-em-casa` — faz o `JSON.parse` **lançar**, o erro cair no `catch` do
+`doPost` e **nenhuma linha ser gravada**. E como o site posta com `mode:
+"no-cors"`, ele não consegue ler a resposta: o formulário mostra "Vaga
+garantida!" normalmente enquanto nada chega na planilha.
 
-```js
-cpf:      pegar(dados, ["cpf"]),
-concurso: pegar(dados, ["concurso"]),
-ponto:    pegar(dados, ["ponto"])
+**Foi exatamente esse o bug que fez os primeiros leads não chegarem.** Falha
+silenciosa dos dois lados, sem nada no console.
+
+`text/plain` também é content-type "simples", então continua valendo em
+`no-cors`, sem preflight.
+
+> Vale conferir o `presencial-em-casa`: ele manda urlencoded para este mesmo
+> backend, o que sugere que as gravações dele também não chegam.
+
+### O que é gravado
+
+As oito colunas que o backend já conhece:
+
+| Coluna | Origem do valor |
+|---|---|
+| Data e Hora | gerada no backend |
+| Origem | `CPPEM` |
+| Nome | campo do formulário |
+| Email | campo do formulário |
+| Telefone | campo do formulário, normalizado para `55 DD NNNNN-NNNN` |
+| Pagina URL | `window.location.href` — é o que identifica a Semana Zero |
+| UTM Source | query string |
+| UTM Campaign | query string |
+
+A normalização do telefone é a existente (`telefoneTexto`): o `+` inicial faria
+o Sheets tratar a célula como fórmula, e era a origem dos `#ERROR!` na planilha.
+A escrita é **por nome de coluna**, lendo o cabeçalho — não por posição. Mudar a
+ordem das colunas não quebra nada, e colunas que o script não conhece (como
+`VENDEDOR`) ficam intocadas.
+
+### CPF e concurso não vão para a planilha
+
+O formulário coleta e valida os dois, e o `script.js` os manda no payload — mas
+a aba `CPPEM` não tem colunas para eles, e o backend só escreve nas colunas que
+conhece. Então são descartados.
+
+Gravá-los exigiria mexer no backend **compartilhado** e adicionar colunas numa
+aba que outras cinco landings usam — não vale o risco por dois campos. Se um dia
+valer, é adicionar em `CAMPOS` e em `montarLead()`, e criar as colunas na aba.
+
+### Quando a implantação PRECISA ser refeita
+
+Um detalhe que economiza confusão:
+
+- Funções rodadas **à mão** no editor (`conferirPlanilha`, `prepararAba`,
+  `migrarAbasParaCPPEM`) sempre usam o **código salvo mais recente**. Salvou,
+  valeu.
+- `doPost` e `doGet`, que o site chama pela URL `/exec`, são servidos pela
+  **implantação** — e ela roda a *versão publicada*, não o código salvo.
+
+Para saber em qual dos dois casos você está, sem adivinhar: altere qualquer
+coisa visível no `doGet`, salve **sem** implantar, e rode
+
+```bash
+curl -sL "https://script.google.com/macros/s/<ID>/exec"
 ```
 
-`ponto` vale `hero` ou `final` e diz de qual dos dois formulários o lead veio —
-é o que mostra quanto o formulário de baixo realmente traz, e portanto se vale a
-pena criar a segunda regra de conversão (§2).
+Se a resposta mudar, sua implantação acompanha o código salvo. Se não mudar, é
+preciso **Implantar → Gerenciar implantações → Versão: Nova versão**.
 
-Até isso ser feito, os três campos são coletados e validados na página, mas
-descartados no backend. **Nome, e-mail e telefone gravam normalmente.**
+Hoje isso não bloqueia nada — a Semana Zero não precisa de mudança no backend.
 
----
+### Testes
+
+```bash
+node teste-apps-script.js
+```
+
+Carrega o `google-apps-script.js` num contexto com o `SpreadsheetApp` simulado e
+confere: o lead cai na aba `CPPEM` com os seis campos corretos, a URL da Semana
+Zero não é reclassificada por nenhuma regra de `DOMINIOS`, `aba=SEMANAZERO`
+cairia em `IGNORADOS`, o corpo urlencoded derruba o `doPost` (por isso o site
+manda `text/plain`), e o arquivo do repo continua idêntico ao backend
+compartilhado. **20 verificações.**
 
 ## 4. Antes de publicar
 
@@ -245,8 +320,9 @@ descartados no backend. **Nome, e-mail e telefone gravam normalmente.**
 - [ ] **Decidir sobre o segundo formulário** — criar a regra para
       `#form-inscricao-final` ou trocá-lo por um botão que rola até o do hero
       (§2).
-- [ ] `node validar-tracking.js .` passando.
-- [ ] Conferir o Lead em **Eventos ao vivo** da PixelX com um envio de teste.
+- [ ] `node validar-tracking.js .` e `node teste-apps-script.js` passando.
+- [ ] Enviar uma inscrição de teste e conferir: linha na planilha **e** Lead em
+      **Eventos ao vivo** da PixelX.
 
 ---
 

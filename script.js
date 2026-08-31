@@ -26,12 +26,15 @@
        nativamente, recarregando a página com os dados na URL. */
     pixelxId: 'IPEyzyfmJhKQEYIXAlZH',
 
-    /* Planilha. `aba=CPPEM` é deliberado: o Apps Script só aceita as origens
-       cadastradas em ORIGENS, e o que não está lá cai na aba IGNORADOS. As
-       landings do CPPEM compartilham a aba CPPEM de propósito — o que separa
-       uma da outra na planilha é a coluna "Pagina URL".
-       Se o time quiser uma aba própria, é preciso adicionar
-       `SEMANAZERO: "CPPEM"` (ou uma aba nova) em ORIGENS antes de trocar aqui. */
+    /* Planilha — backend compartilhado do CPPEM (google-apps-script.js).
+
+       `aba=CPPEM` é deliberado e NÃO deve virar "SEMANAZERO": o Apps Script só
+       aceita as origens cadastradas em ORIGENS, e o que não está lá cai na aba
+       IGNORADOS. "SEMANAZERO" não está cadastrada — usá-la faria todo lead
+       desta landing sumir de vista.
+
+       A aba CPPEM é a mesma das outras cinco landings, de propósito. O que
+       separa uma da outra na planilha é a coluna "Pagina URL". */
     endpoint: 'https://script.google.com/macros/s/AKfycbxdFplWVSfhTjvyIA7HIWb645xRjGNhBVhTdTf5UMjo0lSpW_A_jCuys0qB4uImKXPQ/exec',
     aba: 'CPPEM',
     produto: 'Semana Zero',
@@ -450,12 +453,24 @@
       };
 
       /* Planilha em fire-and-forget: com no-cors não dá para ler a resposta,
-         então esperar não garante nada — só atrasaria o inscrito. */
+         então esperar não garante nada — só atrasaria o inscrito.
+
+         ⚠️ O FORMATO DO CORPO É CONTRATO COM O doPost, não preferência.
+
+         O backend faz `JSON.parse(e.postData.contents)`. Mandar
+         `application/x-www-form-urlencoded` com URLSearchParams — como faz o
+         presencial-em-casa — faz esse parse LANÇAR, o erro cair no catch do
+         doPost e NENHUMA linha ser gravada. E como aqui é `no-cors`, o site não
+         consegue ler a resposta: a falha é 100% silenciosa.
+
+         `text/plain` + JSON.stringify é o que o pmpe usa e o que este backend
+         entende. text/plain também é um content-type "simples", então continua
+         valendo em no-cors, sem preflight. */
       fetch(CONFIG.endpoint + '?aba=' + encodeURIComponent(CONFIG.aba), {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: new URLSearchParams(payload).toString()
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       }).catch(function (err) {
         console.error('[Form] Falha ao salvar na planilha (segue o redirect):', err);
       });

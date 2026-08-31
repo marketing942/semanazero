@@ -1,0 +1,17 @@
+# O vercel.json publica a pasta inteira (outputDirectory: "."), então tudo que
+# não é o site precisa ser excluído aqui — senão vira URL pública.
+#
+# O google-apps-script.js é o mais importante da lista: ele carrega o ID da
+# planilha de leads e o mapa de roteamento de todas as landings do CPPEM. Nada
+# disso é credencial (quem protege a planilha é o compartilhamento dela, e quem
+# recebe os leads é a implantação /exec), mas também não há motivo para servir
+# o backend junto com a landing.
+
+google-apps-script.js
+
+# Ferramentas de pre-deploy, rodadas à mão
+validar-tracking.js
+teste-apps-script.js
+
+# Documentação
+README.md
