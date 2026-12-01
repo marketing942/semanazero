@@ -1,16 +1,12 @@
 /* =========================================================
-   CPPEM · SEMANA ZERO — 31/08 a 04/09
+   CPPEM · SEMANA ZERO — 01/12 a 04/12
    -----------------------------------------------------
-   Sistema visual herdado do combo UNIFICADOS (PMPE+CBMPE):
+   Sistema visual da Semana Zero PMPE:
    Oxanium + Rajdhani, ouro #AF9256 sobre preto #0A0A0B,
    fios de 1px em ouro translúcido, cantos chanfrados e a
    camada de BRASAS subindo pela viewport inteira.
 
-   A peça central é a mesma do unificados — o BRASÃO FUNDIDO
-   (.fusao): PMPE e CBMPE partidos por uma costura diagonal
-   de ouro dentro do mesmo medalhão. Aqui ele carrega outro
-   significado: são as duas turmas presenciais que abrem a
-   semana gratuita.
+   A peça central é o brasão da PMPE no medalhão da Semana Zero.
 
    A página é curta de propósito. O evento é simples (uma
    semana, grátis, com inscrição), então o repertório visual
@@ -43,7 +39,7 @@
   --danger: #C25B52;
   --ok:     #6FBF73;
 
-  /* O presencial hoje é militar (PMPE + CBMPE), então a assinatura quente do
+  /* O presencial é direcionado à PMPE, então a assinatura quente do
      unificados é a única cor de apoio aqui. Entra em halo, selo e no dia
      corrente da agenda — nunca em texto corrido. */
   --ember: #C4703F;
@@ -137,7 +133,7 @@ strong, b { font-weight: 700; color: var(--text); }
 }
 /* Só as seções PLANAS leem --marca: as .section--alt são sobrescritas logo
    abaixo pelo leão, então declarar --marca numa delas seria regra morta. */
-#inscricao { --marca: url('public/marca-cbmpe.webp'); }
+#inscricao { --marca: url('public/marca-pmpe.webp'); }
 /* O leão é de traço grosso: na mesma opacidade da marca da PMPE ele dominava
    as seções mais vazias. Mais recuado e mais apagado, volta a ser textura. */
 .section--alt::before {
@@ -426,20 +422,7 @@ strong, b { font-weight: 700; color: var(--text); }
 }
 
 /* =========================================================
-   BRASÃO FUNDIDO — PMPE + CBMPE
-   ---------------------------------------------------------
-   Portado do combo unificados sem mudar a geometria. Um medalhão hexagonal
-   partido por uma costura diagonal de ouro; cada metade carrega o brasão de
-   uma corporação.
-
-   Como o corte funciona: o .fusao__core tem clip-path hexagonal e clip-path
-   RECORTA TAMBÉM OS DESCENDENTES. Então cada .fusao__lado usa o seu próprio
-   clip-path diagonal sem precisar de máscara composta — o hexágono do pai apara
-   o que sobrar.
-
-   Os dois lados ocupam a LARGURA INTEIRA do núcleo, não metade: é o que faz o
-   brasão da esquerda mostrar a sua metade esquerda (e não a imagem inteira
-   espremida), porque a diagonal corta uma imagem já centralizada.
+   BRASÃO DA PMPE — medalhão individual
    ========================================================= */
 .fusoes { display: flex; justify-content: flex-start; }
 .fusao-wrap { display: flex; flex-direction: column; align-items: center; }
@@ -488,32 +471,12 @@ strong, b { font-weight: 700; color: var(--text); }
   display: grid; place-items: center;
   transition: filter var(--t), transform var(--t);
 }
-/* A diagonal vai de 54% no topo a 46% na base: inclinação de sabre, não corte
-   vertical de tabela. */
-.fusao__lado--a { clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%); }
-.fusao__lado--b { clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%); }
-
-/* Cada brasão é ANCORADO na sua cunha por left/right, não empurrado por
-   transform: em transform a porcentagem é da largura do PRÓPRIO elemento, e o
-   do CBMPE é um círculo enquanto o da PMPE é um escudo vertical — o mesmo
-   valor daria deslocamento diferente em cada um.
-
-   A caixa QUADRADA com object-fit:contain equaliza as proporções: entrando os
-   dois no mesmo quadrado, sobra sempre em torno de 60% de cada um visível de um
-   lado da costura — o bastante para reconhecer a corporação, e ainda assim
-   claramente cortado, que é o efeito de fusão que se quer.
-
-   62% é o teto: a caixa vai de 19% a 81% da altura, que é o que cabe dentro da
-   faixa de largura cheia do hexágono (18%–82%). Subir daqui volta a encostar no
-   bico e a decepar o desenho. Os 13% de recuo mantêm uma faixa do núcleo escuro
-   e do aro de ouro à mostra — sem ela o medalhão deixa de parecer um medalhão. */
-.fusao__lado img {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 62%; height: 62%; object-fit: contain;
+/* Brasão único, centralizado no medalhão. */
+.fusao__lado--single img {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 74%; height: 74%; object-fit: contain;
   filter: drop-shadow(0 4px 14px rgba(0,0,0,.7));
 }
-.fusao__lado--a img { left: 13%; }
-.fusao__lado--b img { right: 13%; }
 
 /* Se o .webp faltar, o lado mostra a sigla no mesmo lugar e com o mesmo peso —
    a página nunca exibe ícone de imagem quebrada. O JS troca a classe no
@@ -526,50 +489,11 @@ strong, b { font-weight: 700; color: var(--text); }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 0 30px rgba(175,146,86,.35);
 }
-/* Ancorada na cunha por left/right pelo mesmo motivo das imagens: em
-   translateX a porcentagem seria da largura DO TEXTO, e as duas siglas ficavam
-   sobre a costura, saindo cortadas ("CBMPE" virava "MPE"). O recorte é na
-   meia-altura, onde o hexágono é mais largo e a costura passa exatamente em
-   50% — a única faixa em que cabe a sigla inteira. */
-.fusao__lado--a .fusao__sigla,
-.fusao__lado--b .fusao__sigla {
-  position: absolute; top: 50%; transform: translateY(-50%);
-}
-.fusao__lado--a .fusao__sigla { left: 7%;  right: 49%; }
-.fusao__lado--b .fusao__sigla { left: 49%; right: 7%;  }
+.fusao__lado--single .fusao__sigla { position: absolute; inset: 0; align-content: center; }
 .fusao__lado.is-fallback img { display: none; }
 .fusao__lado.is-fallback .fusao__sigla { display: block; }
 
-/* ─── COSTURA ──────────────────────────────────────────────
-   O fio de luz que junta as duas metades. A inclinação bate com a diagonal dos
-   clip-paths: 8% de largura ao longo de 100% de altura num quadrado dá ~4.6°, e
-   o topo cai à direita, então a rotação é positiva. */
-.fusao__costura {
-  position: absolute; left: 50%; top: -6%; z-index: 3;
-  width: 2px; height: 112%;
-  transform: translateX(-50%) rotate(4.6deg);
-  background: linear-gradient(180deg, transparent, var(--gold-pale) 18%, #fff 50%, var(--gold-pale) 82%, transparent);
-  box-shadow: 0 0 16px 2px rgba(240,220,176,.6);
-  pointer-events: none;
-}
-/* Faísca miúda de propósito: grande, sobre desenhos cheios como os brasões, ela
-   lia como um borrão claro no meio da peça e não como ponto de luz. */
-.fusao__faisca {
-  position: absolute; left: 50%; top: 50%; z-index: 4;
-  width: 5cqw; height: 5cqw;          /* escala com o medalhão, como a sigla */
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: linear-gradient(140deg, #FFFDF6, var(--gold-light));
-  box-shadow: 0 0 14px 2px rgba(240,220,176,.75);
-  animation: faisca 3.2s var(--ease) infinite;
-  pointer-events: none;
-}
-@keyframes faisca {
-  0%,100% { transform: translate(-50%,-50%) rotate(45deg) scale(1);   opacity: .9; }
-  50%     { transform: translate(-50%,-50%) rotate(45deg) scale(1.3); opacity: 1; }
-}
-
-.fusao:hover .fusao__lado--a { transform: translateX(-4px); }
-.fusao:hover .fusao__lado--b { transform: translateX(4px); }
+.fusao:hover .fusao__lado--single { transform: scale(1.04); }
 
 .fusao__placa {
   margin-top: 16px; padding: 12px 22px 11px; text-align: center;
@@ -684,14 +608,14 @@ strong, b { font-weight: 700; color: var(--text); }
 .card p strong { color: var(--gold-light); }
 
 /* =========================================================
-   AGENDA — os cinco dias
+   AGENDA — os quatro dias
    ---------------------------------------------------------
-   Grid de 5 e não carrossel: a semana inteira precisa caber num olhar, porque é
+   Grid de 4 e não carrossel: a semana inteira precisa caber num olhar, porque é
    a informação que decide se a pessoa consegue ir. O dia corrente ganha o aro
    ativo pelo script.js (data-dia), então a página se marca sozinha ao longo da
    semana em vez de exigir um deploy por dia.
    ========================================================= */
-.agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .dia {
   position: relative; padding: 24px 18px 22px; text-align: center;
   background: linear-gradient(180deg, rgba(22,22,28,.86), rgba(11,11,14,.9));
@@ -1060,7 +984,7 @@ strong, b { font-weight: 700; color: var(--text); }
   .hero__sub { max-width: none; }
 
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .agenda { grid-template-columns: repeat(3, 1fr); }
+  .agenda { grid-template-columns: repeat(2, 1fr); }
   .local { grid-template-columns: 1fr; }
   .inscricao { grid-template-columns: 1fr; gap: 30px; }
   .inscricao__copy { max-width: 640px; }
